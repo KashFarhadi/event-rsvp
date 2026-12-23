@@ -18,8 +18,8 @@
   "keywords": [],
   "description": "",
   "dependencies": {
-    "express": "^4.16.4",
-    "mongoose": "^5.4.12",
-    "pug": "^2.0.3"
+    "express": "^4.22.3",
+    "mongoose": "^9.13.6",
+    "pug": "^3.0.4"
   }
 }

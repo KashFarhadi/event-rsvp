@@ -6,8 +6,7 @@ const app = express()
 const port = process.env.PORT || 3000
 const url = 'mongodb://localhost:27017/rsvp'
 
-mongoose.connect(url, {useNewUrlParser: true} //bc we got parser error when doing nodemon
-    )
+mongoose.connect(url)
 // this sets the variable equal to a connection in the assessment 
 const db = mongoose.connection
 
@@ -54,22 +53,19 @@ app.post("/reply", (req, res) => {
         guests: req.body.guestSelect   // had addOns before
     })
 
-    userResponse.save(function(err, userResponse){
-        if (err) {
-            console.log("Error")
-        }
-        res.render("reply")
-    })
+    userResponse.save()
+        .catch(() => console.log("Error"))
+        .then(() => res.render("reply"))
 })
 
 app.get("/guests", (req, res) => {
-        Response.find(function (err, userResponse) {
-            if (err) {
-                console.log("Error")
-            }
+        Response.find().then(userResponse => {
             res.render("guests", {
                 userResponse: userResponse
             })
+        }).catch(() => {
+            console.log("Error")
+            res.sendStatus(500)
         })
     })
 
